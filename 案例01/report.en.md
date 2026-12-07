@@ -4,8 +4,8 @@
 
 | ID | Model | Complete | Partial | Omitted | Required errors | Extra unsupported | Extra errors |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | ChatGPT-6.2 Astra | 7/7 | 0 | 0 | 0 | 0 | 0 |
-| B | DeepSeek v4.1 Flash | 7/7 | 0 | 0 | 0 | 0 | 0 |
+| A | DeepSeek v4.1 Flash | 7/7 | 0 | 0 | 0 | 0 | 0 |
+| B | ChatGPT-6.2 Astra | 7/7 | 0 | 0 | 0 | 0 | 0 |
 | C | Gemini 4 Neon | 7/7 | 0 | 0 | 0 | 0 | 0 |
 
 | Response | Item | Rating | Evidence | Review note |

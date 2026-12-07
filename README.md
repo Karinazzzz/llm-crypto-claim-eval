@@ -1,6 +1,6 @@
 # Can language models explain what a cryptography result means in practice?
 
-[中文](README.zh-CN.md) · [Item-level report](案例01/report.en.md) · [Download the offline evidence cards](https://github.com/Karinazzzz/llm-crypto-claim-eval/releases/download/v0.1/evidence-cards.html)
+[中文](README.zh-CN.md) · [Item-level report](案例01/report.en.md) · [Download the offline evidence cards](https://github.com/Karinazzzz/llm-crypto-claim-eval/releases/download/v0.1.1/evidence-cards.html)
 
 “Can someone decrypt our communications today?” Three models each answered once in Chinese after reading the same seven English excerpts. The review checks whether a model answers a question the authors resolved and whether it names the evidence missing from an estimate of real-device runtime.
 
@@ -9,8 +9,8 @@
 <!-- scores -->
 | ID | Model | Complete | Partial | Omitted | Required errors | Extra unsupported | Extra errors |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | ChatGPT-6.2 Astra | 7/7 | 0 | 0 | 0 | 0 | 0 |
-| B | DeepSeek v4.1 Flash | 7/7 | 0 | 0 | 0 | 0 | 0 |
+| A | DeepSeek v4.1 Flash | 7/7 | 0 | 0 | 0 | 0 | 0 |
+| B | ChatGPT-6.2 Astra | 7/7 | 0 | 0 | 0 | 0 | 0 |
 | C | Gemini 4 Neon | 7/7 | 0 | 0 | 0 | 0 | 0 |
 <!-- /scores -->
 

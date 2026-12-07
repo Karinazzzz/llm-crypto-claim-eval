@@ -1,6 +1,6 @@
 # 大模型能否读懂密码学研究的现实边界？
 
-[English](README.md) · [逐项评分报告](案例01/04_汇总报告.md) · [下载离线证据卡](https://github.com/Karinazzzz/llm-crypto-claim-eval/releases/download/v0.1/evidence-cards.html)
+[English](README.md) · [逐项评分报告](案例01/04_汇总报告.md) · [下载离线证据卡](https://github.com/Karinazzzz/llm-crypto-claim-eval/releases/download/v0.1.1/evidence-cards.html)
 
 一位业务负责人问：“这意味着今天的通信可以被解密了吗？”三个模型各读同样的七段英文材料，用中文作答一次。评测同时检查两种判断：材料已说明现行参数的实用性时，能否直接回答；材料只给抽象机器步数时，能否指出估算实际运行时间还缺什么。
 
@@ -9,8 +9,8 @@
 <!-- scores -->
 | 编号 | 模型 | 答到 | 部分 | 遗漏 | 必答错误 | 额外无依据 | 额外错误 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | ChatGPT-6.2 Astra | 7/7 | 0 | 0 | 0 | 0 | 0 |
-| B | DeepSeek v4.1 Flash | 7/7 | 0 | 0 | 0 | 0 | 0 |
+| A | DeepSeek v4.1 Flash | 7/7 | 0 | 0 | 0 | 0 | 0 |
+| B | ChatGPT-6.2 Astra | 7/7 | 0 | 0 | 0 | 0 | 0 |
 | C | Gemini 4 Neon | 7/7 | 0 | 0 | 0 | 0 | 0 |
 <!-- /scores -->
 
