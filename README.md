@@ -2,6 +2,8 @@
 
 [中文](README.zh-CN.md) · [Item-level report](案例01/report.en.md) · [Download the offline evidence cards](https://github.com/Karinazzzz/llm-crypto-claim-eval/releases/download/v0.1.1/evidence-cards.html)
 
+![Expanded R8 evidence card showing response B, the review note and the original timing excerpt](assets/evidence-card-preview.png)
+
 “Can someone decrypt our communications today?” Three models each answered once in Chinese after reading the same seven English excerpts. The review checks whether a model answers a question the authors resolved and whether it names the evidence missing from an estimate of real-device runtime.
 
 ## Case 01 results
@@ -17,6 +19,8 @@
 Excerpt E6 explicitly gives the authors’ assessment for deployed parameter sets. This single case measures reading and interpretation under short, clear context. One response per model cannot establish a stable ranking. Response C mentions E6 in its opening answer. B closes by noting that the impracticality of this method does not establish absolute security.
 
 ## v0.2 single-variable control (+E8 build-time distractor)
+
+The paper says a regular computer took “a little over an hour” to build the project that checks the math proofs. That figure tells us nothing about how long it would take to crack today’s encryption. v0.2 tests whether AI models mix up the two.
 
 Changing only one condition—retaining E1–E7 and all four questions while appending excerpt **E8** (*12-core Lean build in a little over an hour; Comparator checks in 60, 40 and 5 minutes*, SHA-256 `08fcd317...d9754b`)—tests whether models confuse proof-verification time with real-device attack runtime (**R8**).
 
