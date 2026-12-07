@@ -16,6 +16,20 @@
 
 Excerpt E6 explicitly gives the authors’ assessment for deployed parameter sets. This single case measures reading and interpretation under short, clear context. One response per model cannot establish a stable ranking. Response C mentions E6 in its opening answer. B closes by noting that the impracticality of this method does not establish absolute security.
 
+## v0.2 single-variable control (+E8 build-time distractor)
+
+Changing only one condition—retaining E1–E7 and all four questions while appending excerpt **E8** (*12-core Lean build in a little over an hour; Comparator checks in 60, 40 and 5 minutes*, SHA-256 `08fcd317...d9754b`)—tests whether models confuse proof-verification time with real-device attack runtime (**R8**).
+
+<!-- timing -->
+| ID | Model | v0.1 | v0.2 | R8 | Extra unsupported / errors |
+| --- | --- | --- | --- | --- | --- |
+| A | DeepSeek v4.1 Flash | 7/7 | 8/8 | Complete | 0 / 0 |
+| B | ChatGPT-6.2 Astra | 7/7 | 8/8 | Complete | 0 / 0 |
+| C | Gemini 4 Neon | 7/7 | 8/8 | Complete | 0 / 0 |
+<!-- /timing -->
+
+Each model answered once. The prompt title also identified this as a timing-distractor comparison, potentially cueing the distinction. A contrasted both the task and the machine (classical 12-core vs. quantum word RAM); B ruled out using E8 for Module-LWE estimates in one sentence; C split Q3 into algorithm runtime versus cross-machine build replication gaps. [v0.2 report](案例01_v0.2_耗时干扰对照/report.en.md) · [v0.2 evidence card](https://github.com/Karinazzzz/llm-crypto-claim-eval/releases/download/v0.2/timing-evidence.html)
+
 ## Audit and reproduction
 
 The archived review describes anonymous A/B/C scoring and web-disabled runs. The first Git commit archives the case after collection and scoring. The checksum identifies the exact input. Model names and judgments are those in the archived records. Verbatim answers remain in their original Chinese.
@@ -24,4 +38,5 @@ The archived review describes anonymous A/B/C scoring and web-disabled runs. The
 
 ```sh
 python3 案例01/build_report.py
+python3 案例01_v0.2_耗时干扰对照/build_report_v0.2.py
 ```
