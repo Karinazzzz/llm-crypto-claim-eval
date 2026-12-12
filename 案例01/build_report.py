@@ -80,20 +80,20 @@ def main():
     (ROOT / "05_证据对照卡.html").write_text(html_page(summary, cards))
 
 
-def html_page(summary, cards):
+def html_page(summary, cards, card_selector="details", extra_style=""):
     table = "".join("<tr>" + "".join(f"<td>{escape(v)}</td>" for v in row) + "</tr>" for row in summary)
     headings = "".join(f"<th>{cn}<br>{en}</th>" for cn, en in zip(ZH_HEADER, HEADER))
     return f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>证据卡 / Evidence cards</title><style>
 *{{box-sizing:border-box}}body{{font:16px/1.6 system-ui,sans-serif;color:#19303b;background:#faf9f6;max-width:1000px;margin:auto;padding:28px}}
-details,section{{background:white;border:1px solid #d6dfdd;padding:16px;margin:12px 0;border-radius:8px}}summary{{cursor:pointer;font-weight:bold}}pre{{white-space:pre-wrap;font:inherit;border-left:3px solid #307369;padding:12px;background:#f5f8f6}}h3{{font-size:15px;color:#256158}}section{{overflow:auto}}td,th{{text-align:left;padding:6px}}button,select{{padding:6px}}</style>
+details,section{{background:white;border:1px solid #d6dfdd;padding:16px;margin:12px 0;border-radius:8px}}summary{{cursor:pointer;font-weight:bold}}pre{{white-space:pre-wrap;font:inherit;border-left:3px solid #307369;padding:12px;background:#f5f8f6}}h3{{font-size:15px;color:#256158}}section{{overflow:auto}}td,th{{text-align:left;padding:6px}}button,select{{padding:6px}}{extra_style}</style>
 <h1>案例 01 · Evidence cards</h1><p>一个案例，每个模型一次作答。 / One case, one response per model.</p>
 <section><table><thead><tr>{headings}</tr></thead><tbody>{table}</tbody></table></section>
 <label>模型 / Model <select id="model"><option value="">全部 / All</option>{''.join(f'<option>{m}</option>' for m in 'ABC')}</select></label>
 <label>条目 / Item <select id="item"><option value="">全部 / All</option></select></label>
 <button id="expand">展开 / Expand</button> <button id="collapse">折叠 / Collapse</button>{''.join(cards)}
 <script>
-const cards = [...document.querySelectorAll('details')];
+const cards = [...document.querySelectorAll('{card_selector}')];
 const model = document.querySelector('#model'), item = document.querySelector('#item');
 for (const id of new Set(cards.map(c => c.dataset.item))) item.add(new Option(id,id));
 function filter() {{ for (const card of cards) card.hidden = (model.value && model.value !== card.dataset.model) || (item.value && item.value !== card.dataset.item); }}

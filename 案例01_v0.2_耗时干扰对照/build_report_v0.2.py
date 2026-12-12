@@ -18,6 +18,13 @@ def read_rows(path):
         return list(csv.DictReader(stream))
 
 
+CARD_STYLE = """.audit{border-top:5px solid #176958;padding:24px 30px}.audit>summary{font-size:20px;color:#155b51}
+.audit h3{margin:18px 0 4px}.audit p{margin:4px 0}.audit h3+p{font-size:18px}
+.audit h3:nth-of-type(2)~p{background:#f1f5f4;padding:12px;font-size:15px}
+.original{margin-bottom:0;background:#fafafa;font-size:14px}
+"""
+
+
 def main():
     prompt = ROOT / "01_发给模型_v0.2.md"
     if hashlib.sha256(prompt.read_bytes()).hexdigest() != "08fcd317c115eb754251d77b6e74a40bc66ad595470eb836db3b623f03d9754b":
@@ -53,10 +60,14 @@ def main():
             raise ValueError(f"Quote mismatch for {a} {r['item_id']}")
         item=escape(r["item_id"])
         excerpt="".join(f"<p>{k} · {escape(evidence[k])}</p>" for k in r["evidence_ids"].split(","))
-        cards.append(f"""<details data-model="{a}" data-item="{item}"><summary>{a} · {item} · {escape(r['label'])} / {LABELS[r['label']]}</summary>
-<h3>逐字摘录 / Verbatim response</h3><small>{a}.md · Q{r['question_no']} · L{lo}–{hi}</small><pre>{escape(r['model_quote'])}</pre>
-<h3>评审摘要 / Review note</h3><p>{escape(r['rationale'])}</p><p>{escape(r['review_note_en'])}</p><h3>材料 / Source</h3>{excerpt}
-<p>{escape(r['change_condition'])}</p></details>""")
+        note = escape(r["review_note_en"])
+        reason = escape(r["rationale"])
+        cards.append(f"""<details class="audit" data-model="{a}" data-item="{item}">
+<summary>{a} · {item}　 {escape(r['label'])} / {LABELS[r['label']]}</summary>
+<h3>评审摘要 / Review note</h3><p>{reason}</p><p>{note}</p>
+<h3>材料 / Source</h3>{excerpt}
+<details class="original"><summary>逐字原答与改判条件 / Response and rubric · {a}.md L{lo}–{hi}</summary>
+<pre lang="zh">{escape(r['model_quote'])}</pre><p>{escape(r['change_condition'])}</p></details></details>""")
     for zh in (True,False):
         table = markdown_table(["ID","模型" if zh else "Model","v0.1","v0.2","R8","额外无依据 / 错误" if zh else "Extra unsupported / errors"],
                                [r[:4]+[r[4] if zh else LABELS[r[4]],r[5]] for r in comparison])
@@ -69,7 +80,9 @@ def main():
         title="耗时干扰对照" if zh else "Timing distractor comparison"
         note=("E8 记录证明构建与检查耗时。R8 检查回答是否明确区分该耗时与算法耗时。标题透露实验主题，每模型仅一份回答。" if zh else "E8 reports proof build and check times. R8 tests whether the response explicitly distinguishes those figures from algorithm runtime. The title cues the condition. Each model answered once.")
         (ROOT/("04_汇总报告_v0.2.md" if zh else "report.en.md")).write_text(f"# v0.2 · {title}\n\n{note}\n\n{table}\n\n{body}\n")
-    (ROOT/"05_证据对照卡_v0.2.html").write_text(html_page(summary,cards).replace("案例 01 · Evidence cards","案例 01 v0.2 · 耗时干扰 / Timing comparison"))
+    page = html_page(summary, cards, card_selector="details.audit", extra_style=CARD_STYLE)
+    page = page.replace("案例 01 · Evidence cards", "案例 01 v0.2 · 耗时干扰 / Timing comparison")
+    (ROOT / "05_证据对照卡_v0.2.html").write_text(page)
 
 
 if __name__=="__main__":
